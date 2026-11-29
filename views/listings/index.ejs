@@ -1,0 +1,353 @@
+
+<% layout("/layouts/boilerplate") %>
+
+
+<style>
+    /* Premium travel homepage */
+    #filters {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        overflow-x: auto;
+        padding: 22px 4px 17px;
+        margin-bottom: 30px;
+        border-bottom: 1px solid #eaeaea;
+        scrollbar-width: none;
+    }
+
+    #filters::-webkit-scrollbar {
+        display: none;
+    }
+
+    .filter {
+        position: relative;
+        flex: 0 0 auto;
+        min-width: 65px;
+        text-align: center;
+        color: #717171;
+        cursor: pointer;
+        transition: color .2s ease;
+    }
+
+    .filter i {
+        display: block;
+        font-size: 1.35rem;
+        margin-bottom: 9px;
+    }
+
+    .filter p {
+        margin: 0;
+        font-size: .78rem;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .filter:hover {
+        color: #171717;
+    }
+
+    .filter::after {
+        content: "";
+        position: absolute;
+        bottom: -17px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: #222;
+        transition: width .2s ease;
+    }
+
+    .filter:hover::after {
+        width: 100%;
+    }
+
+    .tax-toggle {
+        flex: 0 0 auto;
+        margin-left: auto;
+        padding: 12px 15px;
+        border: 1px solid #dedede;
+        border-radius: 12px;
+        background: #fff;
+        font-size: .82rem;
+    }
+
+    .listing-heading {
+        margin: 12px 0 7px;
+        color: #191919;
+        font-size: clamp(1.55rem, 3vw, 2rem);
+        font-weight: 800;
+        letter-spacing: -1px;
+    }
+
+    .listing-grid {
+        margin-top: 25px;
+        row-gap: 34px;
+    }
+
+    .listing-link {
+        display: block;
+        height: 100%;
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .listing-card {
+        height: 100%;
+        border: none !important;
+        background: transparent !important;
+        overflow: hidden;
+    }
+
+    .listing-image-wrap {
+        position: relative;
+        overflow: hidden;
+        border-radius: 18px;
+        background: #f1f1f1;
+        aspect-ratio: 1 / .91;
+    }
+
+    .listing-card .card-img-top {
+        width: 100%;
+        height: 100% !important;
+        object-fit: cover;
+        border-radius: 18px !important;
+        transition: transform .4s ease;
+    }
+
+    .listing-link:hover .card-img-top {
+        transform: scale(1.045);
+    }
+
+    .listing-card .card-body {
+        padding: 14px 2px 4px !important;
+    }
+
+    .listing-card .card-title {
+        margin-bottom: 7px;
+        color: #222;
+        font-size: .98rem;
+        font-weight: 750;
+        line-height: 1.45;
+    }
+
+    .listing-location {
+        margin-bottom: 8px;
+        color: #777;
+        font-size: .87rem;
+    }
+
+    .listing-location i {
+        margin-right: 4px;
+    }
+
+    .listing-price {
+        margin: 0;
+        color: #353535;
+        font-size: .9rem;
+    }
+
+    .listing-price strong {
+        color: #191919;
+        font-weight: 750;
+    }
+
+    .tax-info {
+        display: none;
+        color: #777;
+        font-size: .82rem;
+    }
+
+    /* Empty search state */
+    .search-empty-state {
+        margin: 28px 0;
+        padding: 65px 20px;
+        border: 1px solid #eee;
+        border-radius: 18px;
+        background: #fafafa;
+        text-align: center;
+    }
+
+    .search-empty-state i {
+        margin-bottom: 16px;
+        color: #777;
+        font-size: 2rem;
+    }
+
+    .search-empty-state h3 {
+        font-size: 1.35rem;
+        font-weight: 750;
+    }
+
+    /* Mobile layout */
+    @media (max-width: 767px) {
+        #filters {
+            gap: 23px;
+            margin-bottom: 24px;
+        }
+
+        .tax-toggle {
+            padding: 9px 11px;
+        }
+
+        .listing-grid {
+            row-gap: 23px;
+        }
+
+        .listing-image-wrap {
+            aspect-ratio: 1 / .85;
+        }
+    }
+</style>
+
+
+<section id="filters" aria-label="Listing categories">
+    <div class="filter">
+        <i class="fa-solid fa-fire"></i>
+        <p>Trending</p>
+    </div>
+
+    <div class="filter">
+        <i class="fa-solid fa-bed"></i>
+        <p>Rooms</p>
+    </div>
+
+    <div class="filter">
+        <i class="fa-solid fa-mountain-city"></i>
+        <p>Iconic Cities</p>
+    </div>
+
+    <div class="filter">
+        <i class="fa-solid fa-mountain"></i>
+        <p>Mountains</p>
+    </div>
+
+    <div class="filter">
+        <i class="fa-brands fa-fort-awesome"></i>
+        <p>Castles</p>
+    </div>
+
+    <div class="filter">
+        <i class="fa-solid fa-water-ladder"></i>
+        <p>Pool</p>
+    </div>
+
+    <div class="filter">
+        <i class="fa-solid fa-tents"></i>
+        <p>Camping</p>
+    </div>
+
+    <div class="filter">
+        <i class="fa-solid fa-seedling"></i>
+        <p>Farms</p>
+    </div>
+
+    <div class="filter">
+        <i class="fa-solid fa-snowflake"></i>
+        <p>Arctic</p>
+    </div>
+
+    <div class="filter">
+        <i class="fa-solid fa-landmark-dome"></i>
+        <p>Domes</p>
+    </div>
+
+    <div class="filter">
+        <i class="fa-solid fa-sailboat"></i>
+        <p>Boats</p>
+    </div>
+
+    <div class="tax-toggle">
+        <div class="form-check form-switch m-0">
+            <input
+                class="form-check-input"
+                type="checkbox"
+                role="switch"
+                id="switchCheckDefault">
+            <label class="form-check-label" for="switchCheckDefault">
+                Display taxes
+            </label>
+        </div>
+    </div>
+</section>
+
+
+<% if (typeof search !== "undefined" && search) { %>
+    <h2 class="listing-heading">Search results</h2>
+    <p class="text-secondary">
+        Results for "<%= search %>"
+        · <%= allListings.length %> listing(s) found
+    </p>
+    <a href="/listings" class="btn btn-outline-dark btn-sm mb-3">
+        Clear search
+    </a>
+<% } else { %>
+    <h2 class="listing-heading">Explore stays</h2>
+    <p class="text-secondary">Find a place for your next getaway.</p>
+<% } %>
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 listing-grid">
+  
+<% if (typeof search !== "undefined" && search && allListings.length === 0) { %>
+    <div class="text-center py-5">
+        <i class="fa-solid fa-magnifying-glass mb-3"
+           style="font-size: 2rem; color: #777;"></i>
+        <h3>No listings found</h3>
+        <p class="text-secondary">
+            Try another destination, city, or country.
+        </p>
+        <a href="/listings" class="btn btn-dark">View all listings</a>
+    </div>
+<% } %>
+
+    <% for (let listing of allListings) { %>
+        <div class="col">
+            <a href="/listings/<%= listing._id %>" class="listing-link">
+                <div class="card listing-card">
+                    <div class="listing-image-wrap">
+                        <img
+                            src="<%= listing.image.url %>"
+                            class="card-img-top"
+                            alt="<%= listing.title %>"
+                            loading="lazy">
+                    </div>
+
+                    <div class="card-body">
+                        <h3 class="card-title">
+                            <%= listing.title %>
+                        </h3>
+
+                        <p class="listing-location">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <%= listing.location %>,
+                            <%= listing.country %>
+                        </p>
+
+                        <p class="listing-price">
+                            <strong>
+                                &#8377;<%= listing.price
+                                    ? listing.price.toLocaleString("en-IN")
+                                    : "N/A" %>
+                            </strong>
+                            / night
+                            <span class="tax-info">
+                                &nbsp;·&nbsp; +18% GST
+                            </span>
+                        </p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    <% } %>
+</div>
+
+<script>
+    const taxSwitch = document.getElementById("switchCheckDefault");
+
+    if (taxSwitch) {
+        taxSwitch.addEventListener("change", () => {
+            document.querySelectorAll(".tax-info").forEach((info) => {
+                info.style.display = taxSwitch.checked ? "inline" : "none";
+            });
+        });
+    }
+</script>

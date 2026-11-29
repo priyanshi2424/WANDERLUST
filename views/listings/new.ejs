@@ -1,0 +1,220 @@
+
+
+<% layout("/layouts/boilerplate") %>
+
+<style>
+    .create-listing-page {
+        max-width: 780px;
+        margin: 45px auto 65px;
+    }
+
+    .create-listing-card {
+        background: #fff;
+        border: 1px solid #e8e8e8;
+        border-radius: 20px;
+        padding: 36px;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
+    }
+
+    .create-listing-heading {
+        font-size: 2rem;
+        font-weight: 750;
+        letter-spacing: -1px;
+        color: #171717;
+        margin-bottom: 8px;
+    }
+
+    .create-listing-subtitle {
+        color: #737373;
+        margin-bottom: 30px;
+        line-height: 1.6;
+    }
+
+    .create-listing-page .form-label {
+        font-weight: 650;
+        color: #292929;
+        margin-bottom: 9px;
+    }
+
+    .create-listing-page .form-control {
+        min-height: 48px;
+        border: 1px solid #dedede;
+        border-radius: 10px;
+        padding: 12px 14px;
+        background-color: #fff;
+    }
+
+    .create-listing-page textarea.form-control {
+        min-height: 130px;
+        resize: vertical;
+    }
+
+    .create-listing-page .form-control:focus {
+        border-color: #333;
+        box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .image-upload-note {
+        font-size: 0.85rem;
+        color: #777;
+        margin-top: 8px;
+    }
+
+    .create-listing-btn {
+        width: 100%;
+        min-height: 50px;
+        margin-top: 12px;
+        border: none;
+        border-radius: 10px;
+        background: #222;
+        color: white;
+        font-weight: 650;
+        transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .create-listing-btn:hover {
+        background: #444;
+        color: white;
+        transform: translateY(-1px);
+    }
+
+    .form-section-title {
+        font-size: 1rem;
+        font-weight: 700;
+        margin: 25px 0 16px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #eee;
+    }
+
+    @media (max-width: 576px) {
+        .create-listing-page {
+            margin: 25px auto 40px;
+        }
+
+        .create-listing-card {
+            padding: 23px 18px;
+        }
+
+        .create-listing-heading {
+            font-size: 1.65rem;
+        }
+    }
+</style>
+
+<div class="container create-listing-page">
+    <div class="create-listing-card">
+
+        <div class="mb-4">
+            <h1 class="create-listing-heading">Create a listing</h1>
+            <p class="create-listing-subtitle">
+                Share your space with travelers. Add the details below
+                to create your Wanderlust listing.
+            </p>
+        </div>
+
+        <form method="POST"
+              action="/listings"
+              novalidate
+              class="needs-validation"
+              enctype="multipart/form-data">
+
+            <h2 class="form-section-title">Basic information</h2>
+
+            <div class="mb-3">
+                <label for="title" class="form-label">Listing title</label>
+                <input
+                    id="title"
+                    name="listing[title]"
+                    placeholder="e.g. Cozy mountain-view cottage"
+                    type="text"
+                    class="form-control"
+                    required>
+                <div class="invalid-feedback">
+                    Please enter a listing title.
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="description" class="form-label">Description</label>
+                <textarea
+                    id="description"
+                    name="listing[description]"
+                    class="form-control"
+                    placeholder="Describe your space, its features, and what makes it special..."
+                    required></textarea>
+                <div class="invalid-feedback">
+                    Please enter a description.
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="image" class="form-label">Property image</label>
+                <input
+                    id="image"
+                    name="listing[image]"
+                    type="file"
+                    accept="image/*"
+                    class="form-control"
+                    required>
+                <p class="image-upload-note">
+                    Choose a clear image of your property.
+                </p>
+                <div class="invalid-feedback">
+                    Please select a property image.
+                </div>
+            </div>
+
+            <h2 class="form-section-title">Pricing and location</h2>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="price" class="form-label">Price per night (₹)</label>
+                    <input
+                        id="price"
+                        name="listing[price]"
+                        placeholder="1200"
+                        type="number"
+                        min="1"
+                        class="form-control"
+                        required>
+                    <div class="invalid-feedback">
+                        Enter a valid price.
+                    </div>
+                </div>
+
+                <div class="col-md-8 mb-3">
+                    <label for="country" class="form-label">Country</label>
+                    <input
+                        id="country"
+                        name="listing[country]"
+                        placeholder="e.g. India"
+                        type="text"
+                        class="form-control"
+                        required>
+                    <div class="invalid-feedback">
+                        Please enter the country.
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="location" class="form-label">Location</label>
+                <input
+                    id="location"
+                    name="listing[location]"
+                    placeholder="e.g. Jaipur, Rajasthan"
+                    type="text"
+                    class="form-control"
+                    required>
+                <div class="invalid-feedback">
+                    Please enter the property location.
+                </div>
+            </div>
+
+            <button type="submit" class="btn create-listing-btn">
+                Add Listing
+            </button>
+
+        </form>
+    </div>
+</div>
